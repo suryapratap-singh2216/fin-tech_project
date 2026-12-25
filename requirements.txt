@@ -1,0 +1,39 @@
+
+# Data analysis and visualization
+pandas
+numpy
+matplotlib
+seaborn
+
+# Machine learning
+scikit-learn
+joblib
+
+# Deep learning and NLP
+torch
+nltk
+
+# Transformers
+transformers
+datasets
+accelerate
+
+# Financial data
+yfinance
+
+# Backend
+fastapi
+uvicorn
+pydantic
+
+# Frontend
+streamlit
+plotly
+
+# Utilities
+requests
+python-dotenv
+
+# Jupyter Notebook
+jupyter
+ipykernel
