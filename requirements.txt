@@ -37,3 +37,6 @@ python-dotenv
 # Jupyter Notebook
 jupyter
 ipykernel
+
+psycopg[binary]
+python-dotenv

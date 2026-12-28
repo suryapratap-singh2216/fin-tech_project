@@ -6,7 +6,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("FinSight AI")
+st.title("Fin-Tech AI")
 st.subheader("Financial News Intelligence")
 
 news = st.text_area("Enter financial news")
@@ -45,3 +45,17 @@ if st.button("Analyze Risk"):
         st.error("Market data unavailable.")
 
 st.caption("Educational analysis, not a trading recommendation.")
+
+st.subheader("Previous Analysis History")
+
+if st.button("Show History"):
+    response = requests.get(
+        "http://127.0.0.1:8000/history",
+        timeout=10
+    )
+
+    if response.ok:
+        st.dataframe(response.json())
+    else:
+        st.error(f"Prediction failed: {response.status_code}")
+        st.code(response.text)

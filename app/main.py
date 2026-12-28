@@ -1,12 +1,13 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from transformers import pipeline
+from app.database import save_prediction, get_history
 from pathlib import Path
 import joblib
 import yfinance as yf
 import numpy as np
 
-app = FastAPI(title="FinSight AI")
+app = FastAPI(title='fin-tech AI')
 
 root = Path(__file__).resolve().parents[1]
 
@@ -27,7 +28,7 @@ class News(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "FinSight AI is running"}
+    return {"message": "Fin-tech AI is running"}
 
 
 @app.post("/predict")
@@ -38,6 +39,13 @@ def predict(news: News):
     transformer_result = finbert(
         news.text, truncation=True
     )[0]
+
+    save_prediction(
+        news.text,
+        str(ml_prediction),
+        transformer_result["label"],
+        float(transformer_result["score"])
+    )
 
     return {
         "ml_sentiment": str(ml_prediction),
@@ -64,3 +72,9 @@ def risk(symbol: str):
         "latest_price": float(data["Close"].iloc[-1]),
         "historical_volatility_percent": float(volatility * 100)
     }
+
+@app.get("/history")
+def history():
+    return get_history()
+
+
