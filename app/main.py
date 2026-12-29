@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from transformers import pipeline
+from app.company_detector import detect_companies
 from app.database import save_prediction, get_history
 from pathlib import Path
 import joblib
@@ -77,4 +78,9 @@ def risk(symbol: str):
 def history():
     return get_history()
 
+@app.post("/companies")
+def companies(news: News):
 
+    result = detect_companies(news.text)
+
+    return result
