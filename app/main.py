@@ -4,6 +4,9 @@ from transformers import pipeline
 from app.company_detector import detect_companies
 from app.database import save_prediction, get_history
 from pathlib import Path
+import requests
+from fastapi import HTTPException
+from app.news_service import fetch_news
 import joblib
 import yfinance as yf
 import numpy as np
@@ -84,3 +87,21 @@ def companies(news: News):
     result = detect_companies(news.text)
 
     return result
+
+@app.get("/news")
+def latest_news(q: str = "Nifty OR Sensex"):
+
+    try:
+        return fetch_news(q)
+
+    except requests.RequestException:
+        raise HTTPException(
+            status_code=502,
+            detail="News provider request failed"
+        )
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=503,
+            detail=str(e)
+        )
