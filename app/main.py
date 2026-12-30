@@ -7,7 +7,10 @@ from pathlib import Path
 import requests
 from fastapi import HTTPException
 from app.news_service import fetch_news
+from app.explainability import explain_prediction
 import joblib
+from datetime import date
+from app.market_impact import calculate_impact
 import yfinance as yf
 import numpy as np
 
@@ -103,5 +106,52 @@ def latest_news(q: str = "Nifty OR Sensex"):
     except ValueError as e:
         raise HTTPException(
             status_code=503,
+            detail=str(e)
+        )
+
+@app.post("/explain")
+def explain(news: News):
+
+    if not news.text.strip():
+
+        raise HTTPException(
+            status_code=400,
+            detail="News cannot be empty"
+        )
+
+    try:
+
+        return explain_prediction(
+            news.text,
+            finbert
+        )
+
+    except ValueError as e:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )
+@app.get("/impact")
+def market_impact(symbol: str, event_date: date):
+
+    try:
+
+        return calculate_impact(
+            symbol.strip().upper(),
+            event_date
+        )
+
+    except ValueError as e:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )
+
+    except RuntimeError as e:
+
+        raise HTTPException(
+            status_code=502,
             detail=str(e)
         )
