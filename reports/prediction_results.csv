@@ -1,0 +1,10 @@
+sentence,label,svm_prediction,finbert_prediction
+The company reported a significant increase in annual profit.,positive,positive,positive
+Revenue increased following strong customer demand.,positive,positive,positive
+The company successfully reduced its outstanding debt.,positive,positive,positive
+The company reported substantial financial losses.,negative,neutral,negative
+Revenue declined sharply due to weak sales.,negative,negative,negative
+The company is facing serious liquidity problems.,negative,neutral,negative
+The annual general meeting is scheduled for next month.,neutral,neutral,neutral
+The company appointed a new independent director.,neutral,neutral,neutral
+The quarterly financial results will be published on Monday.,neutral,neutral,neutral

@@ -1,0 +1,10 @@
+sentence,label
+The company reported a significant increase in annual profit.,positive
+Revenue increased following strong customer demand.,positive
+The company successfully reduced its outstanding debt.,positive
+The company reported substantial financial losses.,negative
+Revenue declined sharply due to weak sales.,negative
+The company is facing serious liquidity problems.,negative
+The annual general meeting is scheduled for next month.,neutral
+The company appointed a new independent director.,neutral
+The quarterly financial results will be published on Monday.,neutral

@@ -40,3 +40,7 @@ ipykernel
 
 psycopg[binary]
 python-dotenv
+
+
+pytest
+httpx
